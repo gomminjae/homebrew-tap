@@ -12,7 +12,7 @@ class Inlay < Formula
 
   def install
     libexec.install "bin", "share"
-    paths = [Formula["node"].opt_bin, Formula["python@3.14"].opt_libexec/"bin", "$PATH"]
+    paths = [Formula["node"].opt_bin, Formula["python@3.14"].opt_bin, "$PATH"]
     (bin/"inlay").write_env_script libexec/"bin/inlay", PATH: paths.join(":")
   end
 
