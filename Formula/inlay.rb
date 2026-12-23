@@ -1,9 +1,9 @@
 class Inlay < Formula
-  desc "Run and embed interactive SwiftUI and UIKit previews"
+  desc "Run and embed interactive SwiftUI, UIKit, and Expo previews"
   homepage "https://github.com/gomminjae/inlay"
-  url "https://github.com/gomminjae/inlay/releases/download/v0.1.0/inlay-0.1.0-arm64-macos.tar.gz"
-  version "0.1.0"
-  sha256 "a34cbf60cdd0088885cc52e10fea556542ca6d2402699b76855cf85d3eb92c11"
+  url "https://github.com/gomminjae/inlay/releases/download/v0.2.0/inlay-0.2.0-arm64-macos.tar.gz"
+  version "0.2.0"
+  sha256 "b26458b4a9e1f767b9785ef554e07d2a090bed7ab0a4e4fd223ab9a632eb90dc"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
@@ -30,6 +30,8 @@ class Inlay < Formula
 
   test do
     assert_equal "inlay #{version}", shell_output("#{bin}/inlay --version").strip
-    assert_match "--base-url", shell_output("#{bin}/inlay studio --help")
+    studio_help = shell_output("#{bin}/inlay studio --help")
+    assert_match "--base-url", studio_help
+    assert_match "--pages", studio_help
   end
 end
