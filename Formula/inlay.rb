@@ -12,7 +12,8 @@ class Inlay < Formula
 
   def install
     libexec.install "bin", "share"
-    paths = [Formula["node"].opt_bin, Formula["python@3.14"].opt_bin, "$PATH"]
+    python_bin = Formula["python@3.14"].opt_libexec/"bin"
+    paths = [python_bin, "$PATH", Formula["node"].opt_bin]
     (bin/"inlay").write_env_script libexec/"bin/inlay", PATH: paths.join(":")
   end
 
@@ -30,7 +31,9 @@ class Inlay < Formula
 
   test do
     assert_equal "inlay #{version}", shell_output("#{bin}/inlay --version").strip
-    studio_help = shell_output("#{bin}/inlay studio --help")
+    studio_help = with_env(PATH: bin.to_s) do
+      shell_output("#{bin}/inlay studio --help")
+    end
     assert_match "--base-url", studio_help
     assert_match "--pages", studio_help
   end
