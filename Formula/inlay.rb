@@ -1,9 +1,9 @@
 class Inlay < Formula
   desc "Run and embed interactive SwiftUI, UIKit, and Expo previews"
   homepage "https://github.com/gomminjae/inlay"
-  url "https://github.com/gomminjae/inlay/releases/download/v0.2.0/inlay-0.2.0-arm64-macos.tar.gz"
-  version "0.2.0"
-  sha256 "b26458b4a9e1f767b9785ef554e07d2a090bed7ab0a4e4fd223ab9a632eb90dc"
+  url "https://github.com/gomminjae/inlay/releases/download/v0.3.0/inlay-0.3.0-arm64-macos.tar.gz"
+  version "0.3.0"
+  sha256 "59e6eb7a4be1bec7e0fcf0dca8d4fbf49d79ea8558a896524f5e19f09d1a6307"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
